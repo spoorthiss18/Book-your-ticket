@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="movie-details-hero">
+        <img src="{{ movie.image_url }}" alt="{{ movie.title }}" class="details-poster">
+        <div class="details-content">
+            <h1>{{ movie.title }}</h1>
+            <div style="display: flex; gap: 2rem; margin-bottom: 1.5rem; color: var(--text-secondary);">
+                <span><i class="fa-regular fa-clock" style="color: var(--accent-primary);"></i> {{ movie.duration }} Minutes</span>
+            </div>
+            
+            <p class="details-desc">{{ movie.description }}</p>
+
+            <a href="#shows" class="btn-primary"><i class="fa-solid fa-ticket"></i> View Showtimes</a>
+        </div>
+    </div>
+
+    <div id="shows" class="shows-container">
+        <h2 style="margin-bottom: 2rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-color);">
+            Select Showtime
+        </h2>
+
+        {% set theatres = {} %}
+        {% for show in shows %}
+            {% set t_name = show.theatre.name + " (" + show.theatre.location + ")" %}
+            {% if t_name not in theatres %}
+                {% set _ = theatres.update({t_name: []}) %}
+            {% endif %}
+            {% set _ = theatres[t_name].append(show) %}
+        {% endfor %}
+
+        {% for t_name, t_shows in theatres.items() %}
+        <div class="theatre-group">
+            <h3><i class="fa-solid fa-location-dot"></i> {{ t_name }}</h3>
+            <div class="show-times">
+                {% for show in t_shows %}
+                <a href="{{ url_for('seat_selection', show_id=show.id) }}" class="show-pill">
+                    <span class="show-time">{{ show.start_time.split(' ')[1] }}</span>
+                    <span class="show-price">${{ "%.2f"|format(show.price) }}</span>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+        
+        {% if not shows %}
+        <div class="alert alert-info">
+            There are no shows scheduled for this movie at the moment.
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

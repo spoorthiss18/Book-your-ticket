@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container">
+    <div class="hero-header">
+        <h1>Experience Cinema Differently</h1>
+        <p style="color: var(--text-secondary); font-size: 1.2rem; max-width: 600px; margin: 0 auto;">
+            Book tickets for the latest blockbusters with our premium seat selection and dynamic booking experience.
+        </p>
+    </div>
+
+    <h2 style="margin-bottom: 2rem; display: flex; align-items: center; gap: 0.5rem;">
+        <i class="fa-solid fa-fire" style="color: var(--accent-primary);"></i> Now Showing
+    </h2>
+
+    <div class="movie-grid">
+        {% for movie in movies %}
+        <a href="{{ url_for('movie_details', movie_id=movie.id) }}" class="movie-card">
+            <img src="{{ movie.image_url }}" alt="{{ movie.title }}" class="movie-poster">
+            <div class="movie-info">
+                <div class="movie-title">{{ movie.title }}</div>
+                <div class="movie-meta">
+                    <span><i class="fa-regular fa-clock"></i> {{ movie.duration }} mins</span>
+                </div>
+            </div>
+        </a>
+        {% endfor %}
+        
+        {% if not movies %}
+        <div style="grid-column: 1/-1; text-align: center; padding: 4rem; color: var(--text-secondary);">
+            <i class="fa-solid fa-film" style="font-size: 3rem; margin-bottom: 1rem; opacity: 0.5;"></i>
+            <h3>No movies currently playing</h3>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

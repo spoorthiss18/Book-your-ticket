@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container" style="text-align: center;">
+    <h1 style="color: #48BB78; margin-bottom: 1rem;"><i class="fa-solid fa-circle-check"></i> Booking Confirmed!</h1>
+    <p style="color: var(--text-secondary); font-size: 1.2rem;">Your tickets have been successfully booked. Please show this ticket at the cinema.</p>
+    
+    <div class="ticket-wrapper">
+        <div class="ticket">
+            <div class="ticket-visual" style="background-image: url('{{ booking.show.movie.image_url }}');">
+            </div>
+            <div class="ticket-details">
+                <div class="ticket-id">Booking ID: {{ booking.id }}</div>
+                
+                <h2 style="margin-bottom: 0.5rem; font-size: 2rem;">{{ booking.show.movie.title }}</h2>
+                <p style="color: var(--accent-primary); margin-bottom: 2rem; font-size: 1.2rem;">
+                    <i class="fa-solid fa-location-dot"></i> {{ booking.show.theatre.name }}
+                </p>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; text-align: left;">
+                    <div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem;">DATE & TIME</div>
+                        <div style="font-size: 1.2rem; font-weight: bold;">{{ booking.show.start_time.split(' ')[0] }}<br>{{ booking.show.start_time.split(' ')[1] }}</div>
+                    </div>
+                    <div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem;">SEATS</div>
+                        <div style="font-size: 1.2rem; font-weight: bold; color: var(--accent-primary);">{{ booking.seats }}</div>
+                    </div>
+                    <div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem;">CUSTOMER</div>
+                        <div style="font-size: 1.2rem; font-weight: bold;">{{ booking.user.username }}</div>
+                    </div>
+                    <div>
+                        <div style="color: var(--text-secondary); font-size: 0.9rem;">TOTAL PAID</div>
+                        <div style="font-size: 1.2rem; font-weight: bold;">${{ "%.2f"|format(booking.total_price) }}</div>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 3rem; pt-3; border-top: 1px dashed var(--border-color); text-align: center;">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=150x150&data={{ booking.id }}" alt="QR Code" style="background: white; padding: 10px; border-radius: 8px;">
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div style="margin-top: 4rem;">
+        <a href="{{ url_for('index') }}" class="btn-primary">Browse More Movies</a>
+    </div>
+</div>
+{% endblock %}
